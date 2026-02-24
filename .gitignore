@@ -1,0 +1,16 @@
+# 排除你不想上傳的資料夾
+wpr_simulation2/
+
+# 排除 ROS 2 編譯暫存檔 (非常重要！)
+build/
+install/
+log/
+
+# 排除 VS Code 產生的巨大資料庫與設定
+.vscode/
+*.vc.db
+
+# 排除 Python 暫存檔
+__pycache__/
+*.pyc
+

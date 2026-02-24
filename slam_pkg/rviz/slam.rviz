@@ -1,0 +1,29 @@
+# [cite: 2025-12-25]
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Name: Grid
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Robot Description: robot_description
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Topic: /scan
+      Size (m): 0.1
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Topic: /map
+    - Class: rviz_default_plugins/TF
+      Name: TF
+  Global Options:
+    Fixed Frame: map # 這是 SLAM 的核心座標系 [cite: 2026-02-23]
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
