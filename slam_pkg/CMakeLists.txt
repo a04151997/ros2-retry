@@ -16,6 +16,11 @@ install(DIRECTORY
   rviz
   DESTINATION share/${PROJECT_NAME}
 )
+# 安裝 Python 腳本到套件的 lib 目錄下
+install(PROGRAMS
+  scripts/mower_gui.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
