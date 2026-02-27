@@ -1,0 +1,30 @@
+slam_toolbox:
+  ros__parameters:
+    # 基礎設定
+    solver_plugin: solver_plugins::AztecSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT #優化演算法(LM)
+    
+    # 提高精準度的核心
+    resolution: 0.03               # 代表地圖中每一個像素代表實體世界中的3cm
+                                   # 數值越小地圖越細
+
+    max_laser_range: 20.0          # 限制雷達只看 20m 內的數據
+    minimum_time_interval: 0.1     #設定地圖更新的最小時間間隔，單位是秒 
+    transform_timeout: 0.2         #當系統等待 TF 座標轉換超過0.2s就會報錯 避免因為資料延遲導致地圖畫歪
+    tf_buffer_duration: 30.
+    stack_size_to_use: 40000000    #若沒設夠 圖變得很大時，程式可能會崩潰
+
+    # 閉環檢測與回環修正 [cite: 2026-02-23]
+    do_loop_closing: true          # 開啟閉環功能
+    loop_search_maximum_distance: 20.0
+    # 當機器人在目前座標周圍 15m內發現曾經看過的特徵，就會嘗試進行閉環比對 數值大有利於在大地圖中找回記憶
+
+    loop_match_minimum_chain_size: 10 #如果設為1，只要有一瞬間雷達雜訊剛好長得像舊地圖，地圖就會被亂拉。
+    loop_match_maximum_variance_coeff: 0.5 #這是一個變異係數，用來衡量回環匹配結果的「不確定性」
+    loop_match_minimum_response_coeff: 0.1 #這代表匹配結果的最低響應強度
+
+    # 減少運動模糊的掃描匹配參數
+    minimum_travel_distance: 0.2   # 走 20 公分才更新一次
+    minimum_travel_heading: 0.1    # 轉 5.7 度才更新一次 

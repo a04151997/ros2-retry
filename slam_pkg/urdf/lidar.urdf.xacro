@@ -21,11 +21,11 @@
   <gazebo reference="laser_frame">
     <sensor name="laser" type="ray">
       <pose> 0 0 0 0 0 0 </pose>
-      <visualize>true</visualize> <update_rate>10</update_rate>
+      <visualize>true</visualize> <update_rate>15</update_rate> <!--頻率越高，移動中產生的點雲扭曲越小-->
       <ray>
         <scan>
           <horizontal>
-            <samples>360</samples>
+            <samples>720</samples> <!--parameter up = 掃描的點更密集-->
             <resolution>1</resolution>
             <min_angle>-3.14</min_angle>
             <max_angle>3.14</max_angle>

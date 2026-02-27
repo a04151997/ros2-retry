@@ -12,8 +12,11 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 install(DIRECTORY
   launch
+  config
   urdf
   rviz
+  models
+  worlds
   DESTINATION share/${PROJECT_NAME}
 )
 # 安裝 Python 腳本到套件的 lib 目錄下
