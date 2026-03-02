@@ -6,8 +6,9 @@
   <joint name="base_footprint_joint" type="fixed">
     <parent link="base_footprint"/>
     <child link="base_link"/>
-    <origin xyz="0 0 0.18" rpy="0 0 0"/> 
+    <origin xyz="0 0 0.17" rpy="0 0 0"/> 
   </joint>
+<!--讓base_footprint貼合地面-->
 
   <link name="base_link">
     <visual>
@@ -15,12 +16,12 @@
       <material name="orange"><color rgba="1.0 0.5 0.0 1.0"/></material>
     </visual>
     <collision>
-      <geometry> <box size="0.7 0.4 0.2"/> </geometry>
+      <geometry> <box size="0.96 0.46 0.3"/> </geometry>
     </collision>
     <xacro:box_inertia m="50.0" w="0.96" h="0.46" d="0.3"/>
   </link>
 
-  <xacro:macro name="wheel" params="prefix x_offset y_offset reflect">
+  <xacro:macro name="wheel" params="prefix x_offset y_offset">
     <link name="${prefix}_wheel_link">
       <visual>
         <geometry> <cylinder radius="0.17" length="0.08"/> </geometry>
@@ -36,13 +37,13 @@
       <parent link="base_link"/>
       <child link="${prefix}_wheel_link"/>
       <origin xyz="${x_offset} ${y_offset} 0" rpy="${-pi/2} 0 0"/>
-      <axis xyz="0 0 ${reflect}"/> 
+      <axis xyz="0 0 -1"/> 
     </joint>
   </xacro:macro>
 
-  <xacro:wheel prefix="front_left"  x_offset="0.3725" y_offset="0.31"  reflect="1"/>
-  <xacro:wheel prefix="front_right" x_offset="0.3725" y_offset="-0.31" reflect="-1"/>
-  <xacro:wheel prefix="rear_left"   x_offset="-0.3725" y_offset="0.31"  reflect="1"/>
-  <xacro:wheel prefix="rear_right"  x_offset="-0.3725" y_offset="-0.31" reflect="-1"/>
+  <xacro:wheel prefix="front_left"  x_offset="0.3725" y_offset="0.31"/>
+  <xacro:wheel prefix="front_right" x_offset="0.3725" y_offset="-0.31"/>
+  <xacro:wheel prefix="rear_left"   x_offset="-0.3725" y_offset="0.31"/>
+  <xacro:wheel prefix="rear_right"  x_offset="-0.3725" y_offset="-0.31"/>
 
 </robot>

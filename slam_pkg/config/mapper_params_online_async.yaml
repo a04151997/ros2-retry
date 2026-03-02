@@ -1,7 +1,7 @@
 slam_toolbox:
   ros__parameters:
     # 基礎設定
-    solver_plugin: solver_plugins::AztecSolver
+    solver_plugin: solver_plugins::CeresSolver
     ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
     ceres_preconditioner: SCHUR_JACOBI
     ceres_trust_strategy: LEVENBERG_MARQUARDT #優化演算法(LM)
@@ -10,7 +10,7 @@ slam_toolbox:
     resolution: 0.03               # 代表地圖中每一個像素代表實體世界中的3cm
                                    # 數值越小地圖越細
 
-    max_laser_range: 20.0          # 限制雷達只看 20m 內的數據
+    max_laser_range: 12.0          # 限制雷達只看 12m 內的數據
     minimum_time_interval: 0.1     #設定地圖更新的最小時間間隔，單位是秒 
     transform_timeout: 0.2         #當系統等待 TF 座標轉換超過0.2s就會報錯 避免因為資料延遲導致地圖畫歪
     tf_buffer_duration: 30.

@@ -1,0 +1,101 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="grass_world">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <model name="grass_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.2</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1e6</kp>
+                <kd>100.0</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grass</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="enclosure_walls">
+      <static>true</static>
+      <link name="walls">
+        
+        <collision name="north">
+          <pose>10 0 0.5 0 0 0</pose>
+          <geometry><box><size>0.2 20.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="north_v">
+          <pose>10 0 0.5 0 0 0</pose>
+          <geometry><box><size>0.2 20.2 1.0</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+
+        <collision name="south">
+          <pose>-10 0 0.5 0 0 0</pose>
+          <geometry><box><size>0.2 20.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="south_v">
+          <pose>-10 0 0.5 0 0 0</pose>
+          <geometry><box><size>0.2 20.2 1.0</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+
+        <collision name="east">
+          <pose>0 10 0.5 0 0 0</pose>
+          <geometry><box><size>20 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="east_v">
+          <pose>0 10 0.5 0 0 0</pose>
+          <geometry><box><size>20 0.2 1.0</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+
+        <collision name="west">
+          <pose>0 -10 0.5 0 0 0</pose>
+          <geometry><box><size>20 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="west_v">
+          <pose>0 -10 0.5 0 0 0</pose>
+          <geometry><box><size>20 0.2 1.0</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

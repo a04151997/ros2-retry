@@ -4,18 +4,21 @@
   <xacro:include filename="lidar.urdf.xacro" />
   <xacro:include filename="base.urdf.xacro" />
   <xacro:include filename="imu.urdf.xacro" />
-
+  <xacro:include filename="senior.ros2_control.xacro" />
   <joint name="laser_joint" type="fixed">
     <parent link="base_link"/>
     <child link="laser_frame"/>
     <origin xyz="0.2 0 0.15" rpy="0 0 0"/>
   </joint>
 
-  <xacro:macro name="wheel_friction" params="name">
+  <xacro:macro name="wheel_friction" params=" name">
     <gazebo reference="${name}">
-      <mu1>1.0</mu1>
-      <mu2>0.05</mu2> <kp>1000000.0</kp>
-      <kd>10.0</kd>
+      <mu1>1.5</mu1> 
+      <mu2>1.2</mu2> 
+      <kp>1000000.0</kp>
+      <kd>80.0</kd>
+      <minDepth>0.003</minDepth>
+      <fdir1>1 0 0</fdir1>
     </gazebo>
   </xacro:macro>
 
@@ -41,15 +44,14 @@
       <left_joint>rear_left_wheel_joint</left_joint>
       <right_joint>front_right_wheel_joint</right_joint>
       <right_joint>rear_right_wheel_joint</right_joint>
-
-      <wheel_separation>0.62</wheel_separation>
-      <wheel_diameter>0.34</wheel_diameter>
+      <wheel_separation>0.62</wheel_separation> <!-- 兩輪間距 -->
+      <wheel_diameter>0.34</wheel_diameter>      <!-- 輪子直徑 -->
       
-      <max_wheel_torque>800</max_wheel_torque>
-      <max_wheel_acceleration>1.0</max_wheel_acceleration>
+      <max_wheel_torque>40.0</max_wheel_torque><!-- 輪子最大扭距  -->
+      <max_wheel_acceleration>2.0</max_wheel_acceleration><!-- 輪子最大加速度 -->
       
       <publish_odom>true</publish_odom>
-      <publish_odom_tf>false</publish_odom_tf> 
+      <publish_odom_tf>true</publish_odom_tf> 
       <odometry_frame>odom</odometry_frame>
       <robot_base_frame>base_footprint</robot_base_frame>
     </plugin>

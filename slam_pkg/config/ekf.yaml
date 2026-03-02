@@ -1,12 +1,12 @@
 ekf_filter_node:
   ros__parameters:
-    frequency: 30.0
-    two_d_mode: true
-    publish_tf: true
+    frequency: 30.0 #每秒更新 30 次位置資訊
+    two_d_mode: true #減少運算量並提高穩定度
+    publish_tf: true 
     map_frame: map
     odom_frame: odom
     base_link_frame: base_footprint
-    world_frame: odom
+    world_frame: odom #這代表目前這層 EKF 主要處理的是「局部定位」（從開機點算起走了多遠）。
 
     odom0: /odom
     odom0_config: [true,  true,  false,

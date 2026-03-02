@@ -10,6 +10,7 @@
         <color rgba="0.0 0.0 0.0 1.0"/>
       </material>
     </visual>
+
     <collision>
       <geometry>
         <cylinder radius="0.05" length="0.04"/>
@@ -19,22 +20,32 @@
   </link>
 
   <gazebo reference="laser_frame">
+  <material>Gazebo/Yellow</material>
     <sensor name="laser" type="ray">
       <pose> 0 0 0 0 0 0 </pose>
-      <visualize>true</visualize> <update_rate>15</update_rate> <!--頻率越高，移動中產生的點雲扭曲越小-->
+      <visualize>true</visualize>
+      <!--頻率越高，移動中產生的點雲扭曲越小-->
+      <update_rate>15</update_rate> 
       <ray>
         <scan>
           <horizontal>
-            <samples>720</samples> <!--parameter up = 掃描的點更密集-->
+            <samples>720</samples>
+             <!--parameter up = 掃描的點更密集-->
             <resolution>1</resolution>
             <min_angle>-3.14</min_angle>
             <max_angle>3.14</max_angle>
           </horizontal>
         </scan>
         <range>
-          <min>0.3</min> <max>12.0</max>
+          <min>0.3</min>
+           <max>12.0</max>
           <resolution>0.01</resolution>
         </range>
+        <noise>
+                <type>gaussian</type>
+                <mean>0.0</mean>
+                <stddev>0.01</stddev>
+        </noise>
       </ray>
       <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
         <ros>
