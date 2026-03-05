@@ -16,15 +16,30 @@ mower_base_controller:
     left_wheel_names: ["front_left_wheel_joint", "rear_left_wheel_joint"]
     right_wheel_names: ["front_right_wheel_joint", "rear_right_wheel_joint"]
 
-    # 機器人幾何參數
+    # 設定話題名稱，避免出現 _unstamped 導致 GUI 或鍵盤控制不到
+    use_stamped_vel: false 
+    # 確保控制器直接聽 /cmd_vel，不加任何前綴
+    cmd_vel_topic_dynamic: true
+    # 指令超時設定：若 0.5 秒沒收到新指令則停止
+    cmd_vel_timeout: 0.5
+
+    # 機器人幾何參數(XLK GCVxe200) 輪距 0.62m, 輪胎半徑 0.17m
     wheel_separation: 0.62
     wheel_radius: 0.17
+
+    # 修正四輪差速可能產生的打滑偏差
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
 
     # 輸出設定
     publish_rate: 50.0
     odom_frame_id: odom
     base_frame_id: base_footprint
-    use_stamped_vel: false
+    pose_covariance_diagonal : [0.001, 0.001, 1.0e-3, 1.0e-3, 1.0e-3, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 1.0e-3, 1.0e-3, 1.0e-3, 0.01]
+    open_loop: false
+    enable_odom_tf: false
 
     # 限制參數 
     linear:
@@ -32,10 +47,20 @@ mower_base_controller:
         has_velocity_limits: true
         max_velocity: 1.5
         has_acceleration_limits: true
-        max_acceleration: 2.5
+        max_acceleration: 20.0 #實機改參數
     angular:
       z:
         has_velocity_limits: true
         max_velocity: 2.0
         has_acceleration_limits: true
-        max_acceleration: 3.0
+        max_acceleration: 10.0 #實機改參數
+        
+gazebo_ros2_control:
+  ros__parameters:
+    use_sim_time: true
+    # 為每個關節設定 PID，確保 74kg 的車子推得動
+    gains:
+      front_left_wheel_joint:  {p: 1500.0, i: 0.1, d: 100.0}
+      rear_left_wheel_joint:   {p: 1500.0, i: 0.1, d: 100.0}
+      front_right_wheel_joint: {p: 1500.0, i: 0.1, d: 100.0}
+      rear_right_wheel_joint:  {p: 1500.0, i: 0.1, d: 100.0}

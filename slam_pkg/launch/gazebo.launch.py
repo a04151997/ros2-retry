@@ -29,7 +29,9 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(
             get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')]),
-        launch_arguments={'world': world_path}.items()
+        launch_arguments={'world': world_path,
+        'extra_gazebo_args': '--ros-args -r /mower_base_controller/cmd_vel_unstamped:=/cmd_vel'
+        }.items()
     )
 
     #執行 Spawn Entity (增加 timeout 設定 z 軸) 
@@ -38,7 +40,7 @@ def generate_launch_description():
         executable='spawn_entity.py',
         arguments=['-topic', 'robot_description',
                    '-entity', 'xlk_gcvxe200',
-                   '-z', '2.0'], # 讓車子從空中掉下來，不要卡在地底
+                   '-z', '0.3'], # 讓車子從空中掉下來，不要卡在地底
         output='screen'
     )
     load_joint_state_broadcaster = Node(
@@ -50,6 +52,9 @@ def generate_launch_description():
         package='controller_manager',
         executable='spawner',
         arguments=['mower_base_controller'],
+        remappings=[
+            ('/mower_base_controller/cmd_vel_unstamped', '/cmd_vel')
+        ]
     )
     delayed_controller_handler = RegisterEventHandler(
         event_handler=OnProcessExit(
