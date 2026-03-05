@@ -15,6 +15,7 @@ install(DIRECTORY
   config
   urdf
   rviz
+  maps
   models
   worlds
   DESTINATION share/${PROJECT_NAME}
