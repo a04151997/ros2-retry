@@ -23,6 +23,7 @@ install(DIRECTORY
 # 安裝 Python 腳本到套件的 lib 目錄下
 install(PROGRAMS
   scripts/mower_gui.py
+  scripts/coverage_planner.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -39,3 +40,4 @@ if(BUILD_TESTING)
 endif()
 
 ament_package()
+

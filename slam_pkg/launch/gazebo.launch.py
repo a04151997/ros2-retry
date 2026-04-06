@@ -7,42 +7,38 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_name = 'slam_pkg'                              #pkg_share: 獲取 slam_pkg 在系統中的位置
+    pkg_name = 'slam_pkg'
     pkg_share = get_package_share_directory(pkg_name)
 
-    # 將環境變數設定包進 LaunchDescription 確保對所有節點生效 
     set_gazebo_model_path = SetEnvironmentVariable(
         name='GAZEBO_MODEL_PATH',
         value=os.path.join(pkg_share, 'models')
-    )                                                   #去models資料夾裡找模型
+    )
 
-    #開啟哪一個世界檔  
     world_path = os.path.join(pkg_share, 'worlds', 'garden_field.world')
+    ekf_config_path = os.path.join(pkg_share, 'config', 'ekf.yaml')
+    rviz_config_path = os.path.join(pkg_share, 'rviz', 'slam.rviz')
 
-    #負責讀取你的 URDF 把各個零件的tf發布出去
     rsp = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(pkg_share, 'launch', 'rsp.launch.py')]),
         launch_arguments={'use_sim_time': 'true'}.items()
     )
 
-    #必須傳入 {'world': world_path} 參數
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(
             get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')]),
-        launch_arguments={'world': world_path,
-        'extra_gazebo_args': '--ros-args -r /mower_base_controller/cmd_vel_unstamped:=/cmd_vel'
-        }.items()
+        launch_arguments={'world': world_path}.items()
     )
 
-    #執行 Spawn Entity (增加 timeout 設定 z 軸) 
     spawn_entity = Node(
-        package='gazebo_ros', 
+        package='gazebo_ros',
         executable='spawn_entity.py',
         arguments=['-topic', 'robot_description',
                    '-entity', 'xlk_gcvxe200',
-                   '-z', '0.3'], # 讓車子從空中掉下來，不要卡在地底
+                   '-z', '0.3'],
         output='screen'
     )
+
     load_joint_state_broadcaster = Node(
         package='controller_manager',
         executable='spawner',
@@ -52,22 +48,38 @@ def generate_launch_description():
         package='controller_manager',
         executable='spawner',
         arguments=['mower_base_controller'],
-        remappings=[
-            ('/mower_base_controller/cmd_vel_unstamped', '/cmd_vel')
-        ]
     )
+
+    # EKF 放在 gazebo launch 中，確保 odom → base_footprint TF 永遠存在
+    start_ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[ekf_config_path, {'use_sim_time': True}]
+    )
+
     delayed_controller_handler = RegisterEventHandler(
         event_handler=OnProcessExit(
             target_action=spawn_entity,
-            on_exit=[load_joint_state_broadcaster, load_mower_base_controller],
+            on_exit=[load_joint_state_broadcaster, load_mower_base_controller, start_ekf_node],
         )
     )
 
+    start_rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz2',
+        output='screen',
+        arguments=['-d', rviz_config_path],
+        parameters=[{'use_sim_time': True}]
+    )
+
     return LaunchDescription([
-        set_gazebo_model_path, 
+        set_gazebo_model_path,
         rsp,
         gazebo,
         spawn_entity,
-        delayed_controller_handler
+        delayed_controller_handler,
+        start_rviz
     ])
-#設定變數 -> 讀取模型描述 -> 開啟模擬器 -> 最後才產出機器人

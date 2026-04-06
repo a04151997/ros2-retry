@@ -25,11 +25,11 @@
       <pose> 0 0 0 0 0 0 </pose>
       <visualize>true</visualize>
       <!--頻率越高，移動中產生的點雲扭曲越小-->
-      <update_rate>15</update_rate> 
+      <update_rate>10</update_rate>
       <ray>
         <scan>
           <horizontal>
-            <samples>720</samples>
+            <samples>360</samples>
              <!--parameter up = 掃描的點更密集-->
             <resolution>1</resolution>
             <min_angle>-3.14</min_angle>

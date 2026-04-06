@@ -23,10 +23,19 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:wheel_friction name="front_left_wheel_link" />
-  <xacro:wheel_friction name="front_right_wheel_link" />
+  <!-- 後輪驅動摩擦力 -->
   <xacro:wheel_friction name="rear_left_wheel_link" />
   <xacro:wheel_friction name="rear_right_wheel_link" />
+
+  <!-- 前腳輪零摩擦 -->
+  <gazebo reference="front_left_caster_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="front_right_caster_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
 
   <gazebo reference="base_link">
     <mu1>0.0</mu1>

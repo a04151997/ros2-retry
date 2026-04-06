@@ -12,9 +12,9 @@ controller_manager:
 
 mower_base_controller:
   ros__parameters:
-    # 四輪差速設定：將前後輪綁定在一起
-    left_wheel_names: ["front_left_wheel_joint", "rear_left_wheel_joint"]
-    right_wheel_names: ["front_right_wheel_joint", "rear_right_wheel_joint"]
+    # 後輪二輪差速驅動
+    left_wheel_names: ["rear_left_wheel_joint"]
+    right_wheel_names: ["rear_right_wheel_joint"]
 
     # 設定話題名稱，避免出現 _unstamped 導致 GUI 或鍵盤控制不到
     use_stamped_vel: false 
@@ -60,7 +60,5 @@ gazebo_ros2_control:
     use_sim_time: true
     # 為每個關節設定 PID，確保 74kg 的車子推得動
     gains:
-      front_left_wheel_joint:  {p: 1500.0, i: 0.1, d: 100.0}
       rear_left_wheel_joint:   {p: 1500.0, i: 0.1, d: 100.0}
-      front_right_wheel_joint: {p: 1500.0, i: 0.1, d: 100.0}
       rear_right_wheel_joint:  {p: 1500.0, i: 0.1, d: 100.0}

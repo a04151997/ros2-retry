@@ -6,17 +6,8 @@
       <plugin>gazebo_ros2_control/GazeboSystem</plugin>
     </hardware>
 
-    <joint name="front_left_wheel_joint">
-      <command_interface name="velocity" />
-      <state_interface name="position" />
-      <state_interface name="velocity" />
-    </joint>
+    <!-- 僅後輪有 command_interface（驅動輪） -->
     <joint name="rear_left_wheel_joint">
-      <command_interface name="velocity" />
-      <state_interface name="position" />
-      <state_interface name="velocity" />
-    </joint>
-    <joint name="front_right_wheel_joint">
       <command_interface name="velocity" />
       <state_interface name="position" />
       <state_interface name="velocity" />
