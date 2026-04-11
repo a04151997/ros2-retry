@@ -10,7 +10,7 @@
   <joint name="laser_joint" type="fixed">
     <parent link="base_link"/>
     <child link="laser_frame"/>
-    <origin xyz="0.2 0 0.15" rpy="0 0 0"/>
+    <origin xyz="0.2 0 0.20" rpy="0 0 0"/>
   </joint>
 
   <xacro:macro name="wheel_friction" params="name">
@@ -27,14 +27,20 @@
   <xacro:wheel_friction name="rear_left_wheel_link" />
   <xacro:wheel_friction name="rear_right_wheel_link" />
 
-  <!-- 前腳輪零摩擦 -->
-  <gazebo reference="front_left_caster_link">
-    <mu1>0.0</mu1>
-    <mu2>0.0</mu2>
+  <!-- 前輪被動（低摩擦，可自由滾動） -->
+  <gazebo reference="front_left_wheel_link">
+    <mu1>0.1</mu1>
+    <mu2>0.05</mu2>
+    <kp>100000000.0</kp>
+    <kd>10.0</kd>
+    <minDepth>0.001</minDepth>
   </gazebo>
-  <gazebo reference="front_right_caster_link">
-    <mu1>0.0</mu1>
-    <mu2>0.0</mu2>
+  <gazebo reference="front_right_wheel_link">
+    <mu1>0.1</mu1>
+    <mu2>0.05</mu2>
+    <kp>100000000.0</kp>
+    <kd>10.0</kd>
+    <minDepth>0.001</minDepth>
   </gazebo>
 
   <gazebo reference="base_link">
